@@ -1,0 +1,332 @@
+:root {
+  --bg-pink: #fdeef4;
+  --bg-pink-soft: #ffe4ef;
+  --deep-wine: #9a4c62;
+  --border-rose: #e9c3d0;
+  --envelope-red: #c81d3c;
+  --paper: #f6ecd9;
+  --paper-shadow: rgba(90, 55, 20, 0.28);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--bg-pink-soft) 0%, var(--bg-pink) 70%);
+  font-family: 'Quicksand', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Falling hearts, sit behind everything ---------- */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.heart-fall-piece {
+  position: absolute;
+  top: -8%;
+  color: var(--envelope-red);
+  opacity: 0.4;
+  will-change: transform;
+  animation-name: heartFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes heartFall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  50% { transform: translateY(50vh) translateX(14px) rotate(180deg); }
+  100% { transform: translateY(112vh) translateX(-10px) rotate(360deg); }
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  position: relative;
+  z-index: 5;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 64px 24px 140px;
+}
+
+.memories-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.memories-title {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(3.2rem, 10vw, 5rem);
+  color: var(--envelope-red);
+  text-shadow: 0 6px 18px rgba(200, 29, 60, 0.18);
+}
+
+.memories-subtitle {
+  margin-top: 6px;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  color: var(--deep-wine);
+}
+
+.memories-tagline {
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--deep-wine);
+}
+
+/* ---------- Gallery grid ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 46px 30px;
+  justify-items: center;
+}
+
+/* ---------- Polaroid frame ---------- */
+.polaroid {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  background: #fffdf9;
+  padding: 14px 14px 34px;
+  border-radius: 3px;
+  box-shadow: 0 16px 30px var(--paper-shadow);
+  transform: rotate(-4deg);
+  transition: transform 0.3s ease;
+  perspective: 1000px;
+}
+
+.polaroid:nth-child(2n) {
+  transform: rotate(-6deg);
+}
+
+.polaroid:nth-child(3n) {
+  transform: rotate(-3deg);
+}
+
+.polaroid:hover,
+.polaroid:focus {
+  transform: rotate(-4deg) scale(1.04) translateY(-4px);
+  z-index: 10;
+}
+
+.tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 62px;
+  height: 24px;
+  background: rgba(255, 245, 225, 0.75);
+  border: 1px solid rgba(180, 150, 100, 0.25);
+  box-shadow: 0 3px 6px rgba(90, 55, 20, 0.15);
+  z-index: 2;
+}
+
+.polaroid-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.polaroid:hover .polaroid-inner,
+.polaroid:focus .polaroid-inner {
+  transform: rotateY(180deg);
+}
+
+.polaroid-front,
+.polaroid-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.polaroid-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.35), transparent 40%),
+    var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  border: 1px solid rgba(120, 80, 30, 0.2);
+}
+
+.back-heading {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--envelope-red);
+  margin-bottom: 8px;
+}
+
+.back-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #5a3a20;
+}
+
+/* ---------- Music toggle ---------- */
+.music-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-rose);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--deep-wine);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(154, 76, 98, 0.18);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.music-toggle.muted {
+  opacity: 0.5;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Next page button (bottom LEFT on this page) ---------- */
+.next-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(160deg, var(--envelope-red), #a3162f);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(200, 29, 60, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.next-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ---------- Custom heart cursor + sparkle trail (mouse devices only) ---------- */
+.custom-cursor {
+  display: none;
+}
+
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: fixed;
+  color: var(--border-rose);
+  font-size: 12px;
+  will-change: transform, opacity;
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(45deg) translateY(10px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    font-size: 20px;
+    line-height: 1;
+    color: red;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(154, 76, 98, 0.35));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .heart-fall-piece {
+    animation: none !important;
+    display: none;
+  }
+  .polaroid-inner {
+    transition: none;
+  }
+}
+
+/* ---------- Mobile: 2 columns, still 3+3 rhythm collapses gracefully ---------- */
+@media (max-width: 640px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .gallery {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .polaroid {
+    max-width: 240px;
+  }
+}

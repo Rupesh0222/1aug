@@ -1,0 +1,300 @@
+:root {
+  --bg-pink: #fdeef4;
+  --bg-pink-soft: #ffe4ef;
+  --deep-wine: #9a4c62;
+  --border-rose: #e9c3d0;
+  --envelope-red: #c81d3c;
+  --box-white: #ffffff;
+  --box-shadow: rgba(154, 76, 98, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--bg-pink-soft) 0%, var(--bg-pink) 70%);
+  font-family: 'Quicksand', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Falling hearts, sit behind everything ---------- */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.heart-fall-piece {
+  position: absolute;
+  top: -8%;
+  color: var(--envelope-red);
+  opacity: 0.4;
+  will-change: transform;
+  animation-name: heartFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes heartFall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  50% { transform: translateY(50vh) translateX(14px) rotate(180deg); }
+  100% { transform: translateY(112vh) translateX(-10px) rotate(360deg); }
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  position: relative;
+  z-index: 5;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px 140px;
+}
+
+.story-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.story-title {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(3rem, 9vw, 4.5rem);
+  color: var(--envelope-red);
+  text-shadow: 0 6px 18px rgba(200, 29, 60, 0.18);
+}
+
+.story-subtitle {
+  margin-top: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--deep-wine);
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--border-rose) 0,
+    var(--border-rose) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  z-index: 1;
+}
+
+.timeline-item {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.timeline-item.right {
+  justify-content: flex-end;
+}
+
+.timeline-item.left {
+  justify-content: flex-start;
+}
+
+.story-box {
+  width: min(46%, 300px);
+  background: var(--box-white);
+  border-radius: 18px;
+  padding: 20px 20px;
+  box-shadow: 0 14px 30px var(--box-shadow);
+  border: 1px solid var(--border-rose);
+}
+
+.box-heading {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--envelope-red);
+  margin-bottom: 8px;
+}
+
+.box-content {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: #6b4452;
+}
+
+/* ---------- Divider circles between boxes ---------- */
+.timeline-divider {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.divider-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--box-white);
+  border: 1px solid var(--border-rose);
+  color: var(--envelope-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 16px var(--box-shadow);
+}
+
+/* ---------- Music toggle ---------- */
+.music-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-rose);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--deep-wine);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(154, 76, 98, 0.18);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.music-toggle.muted {
+  opacity: 0.5;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Next page button ---------- */
+.next-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 82px;
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(160deg, var(--envelope-red), #a3162f);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(200, 29, 60, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.next-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ---------- Custom heart cursor + sparkle trail (mouse devices only) ---------- */
+.custom-cursor {
+  display: none;
+}
+
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: fixed;
+  color: var(--border-rose);
+  font-size: 12px;
+  will-change: transform, opacity;
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(45deg) translateY(10px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    font-size: 20px;
+    line-height: 1;
+    color: red;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(154, 76, 98, 0.35));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .heart-fall-piece {
+    animation: none !important;
+    display: none;
+  }
+}
+
+/* ---------- Mobile: stack boxes in one column ---------- */
+@media (max-width: 560px) {
+  .story-box {
+    width: 82%;
+  }
+
+  .timeline::before {
+    left: 50%;
+  }
+
+  .next-btn {
+    bottom: 82px;
+  }
+}

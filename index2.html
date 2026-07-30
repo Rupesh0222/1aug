@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Made with Love, for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <!-- Background photo of the two of you — replace images/us.jpg with your photo -->
+  <div class="bg-photo"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Custom heart cursor + sparkle trail (desktop only) -->
+  <div class="custom-cursor" id="customCursor">❤</div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+  <div class="hearts-rain" id="heartsRain"></div>
+
+  <main class="glass-box">
+    <p class="tagline">Made with love, for you</p>
+    <h1 class="name">Manya</h1>
+    <p class="subtext">my heart beats only for you</p>
+
+    <div class="divider"></div>
+
+    <div class="timer">
+      <p class="timer-label">we have been in love for</p>
+      <div class="timer-values" id="timerValues">
+        <div class="unit"><span class="num" id="tDays">0</span><span class="lbl">days</span></div>
+        <div class="unit"><span class="num" id="tHours">0</span><span class="lbl">hrs</span></div>
+        <div class="unit"><span class="num" id="tMinutes">0</span><span class="lbl">min</span></div>
+        <div class="unit"><span class="num" id="tSeconds">0</span><span class="lbl">sec</span></div>
+      </div>
+    </div>
+
+    <button class="shower-btn" id="showerBtn">shower me with love</button>
+  </main>
+
+  <!-- Background love song — replace audio/love-song.mp3 with your chosen song -->
+  <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="toggle music">♪</button>
+
+  <button class="next-btn" id="nextBtn" aria-label="next page">→</button>
+
+  <script src="script2.js"></script>
+</body>
+</html>

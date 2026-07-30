@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Love Booth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style8.css">
+</head>
+<body>
+
+  <!-- Ambient falling hearts, behind everything -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Custom heart cursor + sparkle trail (desktop only) -->
+  <div class="custom-cursor" id="customCursor">❤</div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <main class="page">
+    <header class="booth-header">
+      <h1 class="booth-title">Love Booth</h1>
+      <p class="booth-subtitle">capture our love or pick a memory</p>
+    </header>
+
+    <!-- Mode selector -->
+    <div class="booth-modes">
+      <button class="mode-box active" data-mode="single">📸 Single Shot</button>
+      <button class="mode-box" data-mode="strip">🎞️ Photo Strip</button>
+      <button class="mode-box" data-mode="gallery">🖼️ From Gallery</button>
+    </div>
+
+    <!-- Main booth area -->
+    <div class="booth-main">
+      <div class="booth-screen" id="boothScreen">
+        <video class="booth-video" id="videoPreview" autoplay muted playsinline></video>
+        <img class="gallery-preview" id="galleryPreview" alt="" />
+        <div class="sticker-overlay" id="stickerOverlay" aria-hidden="true"></div>
+        <div class="countdown-display" id="countdownDisplay"></div>
+        <div class="gallery-prompt" id="galleryPrompt">
+          <span class="gallery-icon">📁</span>
+          <span>Click to choose a photo</span>
+        </div>
+        <div class="camera-error" id="cameraError">Couldn't access your camera 💔<br><span>Please allow camera access to use the booth</span></div>
+      </div>
+
+      <div class="booth-controls-panel">
+        <p class="choose-from-label">Choose From</p>
+
+        <div class="dropdown-group">
+          <label for="filterSelect">Cute Filters</label>
+          <select id="filterSelect">
+            <option value="none">— None —</option>
+            <option value="soft-pink">🌸 Soft Pink</option>
+            <option value="dreamy-glow">✨ Dreamy Glow</option>
+            <option value="vintage-love">💖 Vintage Love</option>
+            <option value="warm-sunset">🌅 Warm Sunset</option>
+            <option value="bw">🤍 Black &amp; White</option>
+          </select>
+        </div>
+
+        <div class="dropdown-group">
+          <label for="stickerSelect">Decorative Stickers</label>
+          <select id="stickerSelect">
+            <option value="none">— None —</option>
+            <option value="heart">❤️ Heart</option>
+            <option value="rose">🌹 Rose</option>
+            <option value="teddy">🧸 Teddy</option>
+            <option value="letter">💌 Letter</option>
+            <option value="sparkles">✨ Sparkles</option>
+            <option value="moon">🌙 Moon</option>
+            <option value="stars">⭐ Stars</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="galleryInput" accept="image/*" style="display:none" />
+
+    <!-- Action buttons -->
+    <div class="booth-actions">
+      <button class="capsule-btn capture-btn" id="captureBtn">Capture the Moment</button>
+      <button class="capsule-btn retake-btn" id="retakeBtn" disabled>Retake</button>
+    </div>
+
+    <!-- Result -->
+    <div class="result-area" id="resultArea"></div>
+  </main>
+
+  <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="toggle music">♪</button>
+  <button class="next-btn" id="nextBtn" aria-label="next page">→</button>
+
+  <canvas id="workCanvas" style="display:none"></canvas>
+
+  <script src="script8.js"></script>
+</body>
+</html>

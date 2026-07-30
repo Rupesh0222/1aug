@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style5.css">
+</head>
+<body>
+
+  <!-- Ambient falling hearts, behind everything -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Custom heart cursor + sparkle trail (desktop only) -->
+  <div class="custom-cursor" id="customCursor">❤</div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <main class="page">
+    <header class="memories-header">
+      <h1 class="memories-title">Our Memories</h1>
+      <p class="memories-subtitle">Captured moments</p>
+      <p class="memories-tagline">Every picture tells a story of us&hellip;</p>
+    </header>
+
+    <div class="gallery">
+
+      <div class="polaroid tilt-l" tabindex="0">
+        <div class="tape"></div>
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="1.jpg" alt="A memory of us" />
+          </div>
+          <div class="polaroid-back">
+            <p class="back-heading">A Little Note</p>
+            <p class="back-text">The day this was taken, you couldn't stop smiling &mdash; and neither could I.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid tilt-l" tabindex="0">
+        <div class="tape"></div>
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="2.jpg" alt="A memory of us" />
+          </div>
+          <div class="polaroid-back">
+            <p class="back-heading">A Little Note</p>
+            <p class="back-text">This moment felt so ordinary then, but now it's one I never want to forget.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid tilt-l" tabindex="0">
+        <div class="tape"></div>
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="3.jpg" alt="A memory of us" />
+          </div>
+          <div class="polaroid-back">
+            <p class="back-heading">A Little Note</p>
+            <p class="back-text">A quiet little moment, and it still makes my heart full.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid tilt-l" tabindex="0">
+        <div class="tape"></div>
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="4.jpg" alt="A memory of us" />
+          </div>
+          <div class="polaroid-back">
+            <p class="back-heading">A Little Note</p>
+            <p class="back-text">I remember laughing so hard here that my cheeks hurt for an hour after.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid tilt-l" tabindex="0">
+        <div class="tape"></div>
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="5.jpg" alt="A memory of us" />
+          </div>
+          <div class="polaroid-back">
+            <p class="back-heading">A Little Note</p>
+            <p class="back-text">You didn't know it's still one of my favourites.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="polaroid tilt-l" tabindex="0">
+        <div class="tape"></div>
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="6.jpg" alt="A memory of us" />
+          </div>
+          <div class="polaroid-back">
+            <p class="back-heading">A Little Note</p>
+            <p class="back-text">Every time I see this photo, I fall for you a little more all over again.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
+  <audio id="flipSound" src="flip.mp3" preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="toggle music">♪</button>
+  <button class="next-btn" id="nextBtn" aria-label="next page">→</button>
+
+  <script src="script5.js"></script>
+</body>
+</html>

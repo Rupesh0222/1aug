@@ -1,0 +1,337 @@
+:root {
+  --bg-pink: #fdeef4;
+  --bg-pink-soft: #ffe4ef;
+  --deep-wine: #9a4c62;
+  --border-rose: #e9c3d0;
+  --envelope-red: #c81d3c;
+  --box-wine: #4a1226;
+  --box-wine-light: #631a33;
+  --box-wine-dark: #2e0a17;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--bg-pink-soft) 0%, var(--bg-pink) 70%);
+  font-family: 'Quicksand', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Falling hearts ---------- */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.heart-fall-piece {
+  position: absolute;
+  top: -8%;
+  color: var(--envelope-red);
+  opacity: 0.4;
+  will-change: transform;
+  animation-name: heartFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes heartFall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  50% { transform: translateY(50vh) translateX(14px) rotate(180deg); }
+  100% { transform: translateY(112vh) translateX(-10px) rotate(360deg); }
+}
+
+/* ---------- Confetti canvas ---------- */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Page layout ---------- */
+.surprise-page {
+  position: relative;
+  z-index: 5;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 90px 24px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.surprise-title {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  color: var(--envelope-red);
+  text-shadow: 0 6px 18px rgba(200, 29, 60, 0.22);
+}
+
+.surprise-hint {
+  margin-top: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--deep-wine);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.surprise-hint.hidden {
+  opacity: 0;
+}
+
+/* ---------- Ring box ---------- */
+/* ---------- Ring box ---------- */
+.ring-box-wrap {
+  margin-top: 54px;
+  perspective: 1000px;
+}
+
+.ring-box {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  cursor: pointer;
+}
+
+.ring-box.opened {
+  cursor: default;
+}
+
+/* main body — wide trapezoid, wine/maroon like a jewelry pouch box */
+.box-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 118px;
+  background: linear-gradient(180deg, #7a1f30 0%, var(--box-wine) 55%, var(--box-wine-dark) 100%);
+  clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 20px 40px rgba(46, 10, 23, 0.45);
+  z-index: 1;
+}
+
+.box-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,0.08) 0%, transparent 35%);
+  clip-path: inherit;
+}
+
+/* lid — flat dark strip along the top edge, folds back when opened */
+.box-lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  background: linear-gradient(180deg, var(--box-wine-dark), #1c0510);
+  clip-path: polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.7s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  z-index: 3;
+}
+
+.ring-box:hover .box-lid {
+  transform: rotateX(-8deg);
+}
+
+.ring-box.opened .box-lid {
+  transform: rotateX(-115deg) translateY(-2px);
+  box-shadow: 0 -6px 12px rgba(0,0,0,0.3);
+}
+
+/* glowing cushion ring sits at the seam, half tucked into the box */
+.ring-glow {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.3);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d9a441 0%, #b8862a 60%, transparent 72%);
+  box-shadow: 0 0 0 4px #f4c542, 0 0 24px 10px rgba(244, 197, 66, 0.55);
+  opacity: 0;
+  z-index: 2;
+  transition: transform 0.55s cubic-bezier(.34,1.56,.64,1) 0.4s, opacity 0.35s ease 0.4s;
+}
+
+.ring-box.opened .ring-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* the actual ring — diamond + sparkle, rises above the cushion */
+.ring {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.3);
+  z-index: 4;
+  opacity: 0;
+  transition: transform 0.55s cubic-bezier(.34,1.56,.64,1) 0.5s, top 0.55s cubic-bezier(.34,1.56,.64,1) 0.5s, opacity 0.35s ease 0.5s;
+  pointer-events: none;
+}
+
+.ring-gem {
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #eaf3ff, #cfe0fb);
+  transform: rotate(45deg);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25), inset 0 0 6px rgba(255,255,255,0.8);
+}
+
+.ring-sparkle {
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  color: #f4c542;
+  font-size: 1.1rem;
+  animation: sparkleSpin 1.8s ease-in-out infinite;
+}
+
+@keyframes sparkleSpin {
+  0%, 100% { opacity: 0.5; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(15deg); }
+}
+
+.ring-box.opened .ring {
+  top: -30px;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+/* ---------- Final question / button ---------- */
+.proposal-final {
+  margin-top: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.proposal-final.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.final-question {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: var(--deep-wine);
+}
+
+.capsule-btn {
+  all: unset;
+  cursor: pointer;
+  padding: 15px 44px;
+  border-radius: 999px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.final-yes-btn {
+  background: linear-gradient(160deg, var(--envelope-red), #a3162f);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(200, 29, 60, 0.35);
+}
+
+.final-yes-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.final-yes-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ---------- Custom heart cursor + sparkle trail ---------- */
+.custom-cursor {
+  display: none;
+}
+
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: fixed;
+  color: var(--border-rose);
+  font-size: 12px;
+  will-change: transform, opacity;
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(45deg) translateY(10px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    font-size: 20px;
+    line-height: 1;
+    color: red;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(154, 76, 98, 0.35));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .heart-fall-piece {
+    animation: none !important;
+  }
+  .box-lid, .ring, .capsule-btn, .surprise-hint, .proposal-final {
+    transition: none;
+  }
+}

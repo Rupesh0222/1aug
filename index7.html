@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open When...</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style7.css">
+</head>
+<body>
+
+  <!-- Ambient falling hearts, behind everything -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Custom heart cursor + sparkle trail (desktop only) -->
+  <div class="custom-cursor" id="customCursor">❤</div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <main class="page">
+    <header class="open-header">
+      <h1 class="open-title">Open When&hellip;</h1>
+      <p class="open-subtitle">little reminders of my love for every mood</p>
+    </header>
+
+    <div class="postcard-grid">
+
+      <!-- Card 1 -->
+      <button class="postcard" data-letter="0" aria-label="Open when you miss me">
+        <span class="postcard-inner">
+          <span class="to-love-watermark">To My Love</span>
+
+          <span class="stamp-cluster">
+            <svg class="stamp-ring" viewBox="0 0 100 100" aria-hidden="true">
+              <path id="ringPath1" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="none"/>
+              <text>
+                <textPath href="#ringPath1" startOffset="0%">EXPRESS &bull; LOVE &bull; DELIVERY &bull;</textPath>
+              </text>
+            </svg>
+            <span class="love-stamp">
+              <span class="neon-heart">❤</span>
+            </span>
+          </span>
+
+          <span class="mood-text">You Miss Me</span>
+        </span>
+      </button>
+
+      <!-- Card 2 -->
+      <button class="postcard" data-letter="1" aria-label="Open when you are sad">
+        <span class="postcard-inner">
+          <span class="to-love-watermark">To My Love</span>
+
+          <span class="stamp-cluster">
+            <svg class="stamp-ring" viewBox="0 0 100 100" aria-hidden="true">
+              <path id="ringPath2" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="none"/>
+              <text>
+                <textPath href="#ringPath2" startOffset="0%">EXPRESS &bull; LOVE &bull; DELIVERY &bull;</textPath>
+              </text>
+            </svg>
+            <span class="love-stamp">
+              <span class="neon-heart">❤</span>
+            </span>
+          </span>
+
+          <span class="mood-text">You're Sad</span>
+        </span>
+      </button>
+
+      <!-- Card 3 -->
+      <button class="postcard" data-letter="2" aria-label="Open when you are happy">
+        <span class="postcard-inner">
+          <span class="to-love-watermark">To My Love</span>
+
+          <span class="stamp-cluster">
+            <svg class="stamp-ring" viewBox="0 0 100 100" aria-hidden="true">
+              <path id="ringPath3" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="none"/>
+              <text>
+                <textPath href="#ringPath3" startOffset="0%">EXPRESS &bull; LOVE &bull; DELIVERY &bull;</textPath>
+              </text>
+            </svg>
+            <span class="love-stamp"> 
+              <span class="neon-heart">❤</span>
+            </span>
+          </span>
+
+          <span class="mood-text">You're Happy</span>
+        </span>
+      </button>
+
+      <!-- Card 4 -->
+      <button class="postcard" data-letter="3" aria-label="Open when you can't sleep">
+        <span class="postcard-inner">
+          <span class="to-love-watermark">To My Love</span>
+
+          <span class="stamp-cluster">
+            <svg class="stamp-ring" viewBox="0 0 100 100" aria-hidden="true">
+              <path id="ringPath4" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="none"/>
+              <text>
+                <textPath href="#ringPath4" startOffset="0%">EXPRESS &bull; LOVE &bull; DELIVERY &bull;</textPath>
+              </text>
+            </svg>
+            <span class="love-stamp">
+              <span class="neon-heart">❤</span>
+            </span>
+          </span>
+
+          <span class="mood-text">You Can't Sleep</span>
+        </span>
+      </button>
+
+    </div>
+  </main>
+
+  <!-- Vintage letter overlay -->
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="letter-paper" id="letterPaper">
+      <button class="letter-close" id="letterClose" aria-label="close letter">&times;</button>
+      <div class="letter-content" id="letterContent"></div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="toggle music">♪</button>
+  <button class="next-btn" id="nextBtn" aria-label="next page">→</button>
+
+  <script src="script7.js"></script>
+</body>
+</html>

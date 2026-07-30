@@ -1,0 +1,345 @@
+:root {
+  --deep-wine: #9a4c62;
+  --border-rose: #e9c3d0;
+  --glass-tint: rgba(255, 244, 249, 0.32);
+  --overlay-tint: rgba(255, 235, 244, 0.38);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Quicksand', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- Background photo, blurred ---------- */
+/* Replace the url() below with the path to your photo together */
+.bg-photo {
+  position: fixed;
+  inset: -30px; /* oversized so the blur doesn't reveal edges */
+  background-image: url('images/us.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(10px); /* ≈ a soft 25% blur look — raise/lower this number to taste */
+  transform: scale(1.05);
+  z-index: 0;
+}
+
+/* Soft pastel wash so text stays legible over any photo */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-tint);
+  z-index: 1;
+}
+
+/* ---------- Glass content box ---------- */
+.glass-box {
+  position: relative;
+  z-index: 5;
+  width: min(90vw, 380px);
+  background: var(--glass-tint);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 36px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 55px rgba(120, 60, 80, 0.25);
+  padding: 42px 34px 34px;
+  text-align: center;
+  color: var(--deep-wine);
+  overflow: hidden;
+}
+
+/* Glass shine sweep on hover */
+.glass-box::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: rotate(15deg) translateX(-120%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+
+.glass-box:hover::before {
+  transform: rotate(15deg) translateX(420%);
+}
+
+.tagline {
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  color: var(--deep-wine);
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 3.2rem;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.6);
+}
+
+.subtext {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.divider {
+  width: 60px;
+  height: 1px;
+  background: var(--border-rose);
+  margin: 0 auto 22px;
+}
+
+/* ---------- Countup timer ---------- */
+.timer {
+  border: 1px solid var(--border-rose);
+  border-radius: 20px;
+  padding: 16px 18px 14px;
+}
+
+.timer-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 12px;
+}
+
+.timer-values {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.num {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.lbl {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+@media (max-width: 380px) {
+  .glass-box { padding: 34px 22px 26px; }
+  .name { font-size: 2.5rem; }
+  .timer-values { gap: 10px; }
+}
+
+/* ---------- Shower-me-with-love button ---------- */
+.shower-btn {
+  margin-top: 26px;
+  padding: 13px 26px;
+  border: 1px solid var(--border-rose);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--deep-wine);
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.shower-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 22px rgba(154, 76, 98, 0.22);
+}
+
+.shower-btn:active {
+  transform: translateY(0);
+}
+
+/* ---------- Hearts rain (spawned by the button) ---------- */
+.hearts-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart-rain-piece {
+  position: fixed;
+  will-change: transform, opacity;
+  animation-name: heartRain;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes heartRain {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 0.25), -50px) scale(1);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(var(--dx), -170px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1.5), 480px) scale(0.75);
+  }
+}
+
+/* ---------- Custom heart cursor + sparkle trail (mouse devices only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    font-size: 20px;
+    line-height: 1;
+    color: red;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(154, 76, 98, 0.35));
+  }
+}
+
+.custom-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor {
+    display: block;
+  }
+}
+
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: fixed;
+  color: var(--border-rose);
+  font-size: 12px;
+  will-change: transform, opacity;
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(45deg) translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-rain-piece,
+  .sparkle {
+    animation: none !important;
+    display: none;
+  }
+}
+
+/* ---------- Next page arrow button ---------- */
+.next-btn {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--border-rose);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--deep-wine);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(154, 76, 98, 0.2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.next-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------- Music toggle ---------- */
+.music-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-rose);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--deep-wine);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(154, 76, 98, 0.18);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.music-toggle.muted {
+  opacity: 0.5;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+}

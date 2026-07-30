@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>One Last Surprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style11.css">
+</head>
+<body>
+
+  <!-- Ambient falling hearts, behind everything -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Custom heart cursor + sparkle trail (desktop only) -->
+  <div class="custom-cursor" id="customCursor">❤</div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <!-- Confetti canvas -->
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="surprise-page">
+    <h1 class="surprise-title">One Last Surprise</h1>
+    <p class="surprise-hint" id="surpriseHint">click the box to open</p>
+
+<div class="ring-box-wrap">
+  <div class="ring-box" id="ringBox">
+    <div class="box-lid" id="boxLid"></div>
+    <div class="box-body"></div>
+    <div class="ring-glow" id="ringGlow"></div>
+    <div class="ring" id="ring">
+      <span class="ring-sparkle">✦</span>
+      <div class="ring-gem"></div>
+    </div>
+  </div>
+</div>
+
+    <div class="proposal-final" id="proposalFinal">
+      <p class="final-question">will you be mine forever</p>
+      <button class="capsule-btn final-yes-btn" id="finalYesBtn">Yes</button>
+    </div>
+    <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
+  </main>
+  <script src="script11.js"></script>
+</body>
+</html>

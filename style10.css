@@ -1,0 +1,246 @@
+:root {
+  --bg-pink: #fdeef4;
+  --bg-pink-soft: #ffe4ef;
+  --deep-wine: #9a4c62;
+  --border-rose: #e9c3d0;
+  --envelope-red: #c81d3c;
+  --grey-btn: #9a9aa3;
+  --grey-btn-hover: #85858e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--bg-pink-soft) 0%, var(--bg-pink) 70%);
+  font-family: 'Quicksand', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Falling hearts ---------- */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.heart-fall-piece {
+  position: absolute;
+  top: -8%;
+  color: var(--envelope-red);
+  opacity: 0.4;
+  will-change: transform;
+  animation-name: heartFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes heartFall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  50% { transform: translateY(50vh) translateX(14px) rotate(180deg); }
+  100% { transform: translateY(112vh) translateX(-10px) rotate(360deg); }
+}
+
+/* ---------- Page layout ---------- */
+.proposal-page {
+  position: relative;
+  z-index: 5;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 90px 24px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.proposal-title {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  color: var(--envelope-red);
+  text-shadow: 0 6px 18px rgba(200, 29, 60, 0.22);
+  transition: opacity 0.2s ease;
+}
+
+.proposal-message {
+  margin-top: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--deep-wine);
+  min-height: 1.4em;
+}
+
+/* ---------- Gif ---------- */
+.gif-frame {
+  margin-top: 34px;
+  width: min(320px, 80vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 6px solid #fffdf8;
+  box-shadow: 0 18px 36px rgba(90, 55, 20, 0.2);
+}
+
+.proposal-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Buttons ---------- */
+.proposal-actions {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.capsule-btn {
+  all: unset;
+  cursor: pointer;
+  padding: 15px 34px;
+  border-radius: 999px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
+}
+
+.no-btn {
+  background: var(--grey-btn);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(90, 55, 20, 0.15);
+}
+
+.no-btn:hover {
+  background: var(--grey-btn-hover);
+  transform: translateY(-2px);
+}
+
+.no-btn.shrink {
+  font-size: 0.85rem;
+  padding: 11px 24px;
+  opacity: 0.85;
+}
+
+.yes-btn {
+  background: linear-gradient(160deg, var(--envelope-red), #a3162f);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(200, 29, 60, 0.35);
+  animation: yesBlink 1.1s ease-in-out infinite;
+}
+
+.yes-btn:hover {
+  transform: translateY(-2px);
+}
+
+.yes-btn.grow {
+  font-size: 1.15rem;
+  padding: 18px 42px;
+}
+
+@keyframes yesBlink {
+  0%, 100% { box-shadow: 0 12px 26px rgba(200, 29, 60, 0.35); }
+  50% { box-shadow: 0 12px 34px rgba(200, 29, 60, 0.75), 0 0 0 6px rgba(200, 29, 60, 0.15); }
+}
+
+/* ---------- Surprise button ---------- */
+.surprise-btn {
+  margin-top: 36px;
+  background: linear-gradient(160deg, var(--deep-wine), #6d3548);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(90, 55, 20, 0.3);
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 0.4s ease, opacity 0.4s ease, box-shadow 0.2s ease;
+}
+
+.surprise-btn.visible {
+  display: inline-block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.surprise-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- Custom heart cursor + sparkle trail ---------- */
+.custom-cursor {
+  display: none;
+}
+
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: fixed;
+  color: var(--border-rose);
+  font-size: 12px;
+  will-change: transform, opacity;
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(45deg) translateY(10px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    font-size: 20px;
+    line-height: 1;
+    color: red;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(154, 76, 98, 0.35));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .heart-fall-piece,
+  .yes-btn {
+    animation: none !important;
+  }
+  .capsule-btn,
+  .proposal-title,
+  .surprise-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be Mine?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style10.css">
+</head>
+<body>
+
+  <!-- Ambient falling hearts, behind everything -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Custom heart cursor + sparkle trail (desktop only) -->
+  <div class="custom-cursor" id="customCursor">❤</div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <main class="proposal-page">
+    <h1 class="proposal-title" id="proposalTitle">Will you be mine? 🌹</h1>
+    <p class="proposal-message" id="proposalMessage"></p>
+
+    <div class="gif-frame">
+      <img class="proposal-gif" id="proposalGif" src="proposal.gif" alt="cute gif" />
+    </div>
+
+    <div class="proposal-actions" id="proposalActions">
+      <button class="capsule-btn no-btn" id="noBtn">No</button>
+      <button class="capsule-btn yes-btn" id="yesBtn">Yes</button>
+    </div>
+
+    <button class="capsule-btn surprise-btn" id="surpriseBtn">One last surprise 🎁</button>
+    <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
+  </main>
+  <script src="script10.js"></script>
+</body>
+</html>

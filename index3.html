@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Read My Heart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style3.css">
+</head>
+<body>
+
+  <!-- Ambient falling hearts — spawn only in the side columns so they never cross the envelope -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Custom heart cursor + sparkle trail (desktop only) -->
+  <div class="custom-cursor" id="customCursor">❤</div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <div class="scene">
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope-flap"></div>
+      <div class="seal">♥</div>
+      <div class="envelope-body"></div>
+    </div>
+    <p class="read-heart-label">read my heart</p>
+  </div>
+
+  <!-- Vintage letter, revealed after the envelope opens -->
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="letter-card">
+      <p class="letter-heading">My Dearest Manya,</p>
+
+      <!-- Personalize these paragraphs however you like -->
+      <p class="letter-body">
+        From the moment you walked into my life, everything felt softer, brighter, warmer.
+        Every ordinary day became something worth looking forward to, simply because you
+        were somewhere in it. I don't think you know just how much your laugh, your little
+        habits, and the quiet way you care for people have changed me for the better.
+      </p>
+      <p class="letter-body">
+        Whatever comes next, I want to face it with you beside me. Thank you for choosing
+        me, again and again, and for being the softest place I know.
+      </p>
+      <p class="letter-signoff">Forever yours 💗</p>
+
+      <button class="next-btn-inline" id="nextBtnLetter" aria-label="next page">→</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="toggle music">♪</button>
+
+  <script src="script3.js"></script>
+</body>
+</html>

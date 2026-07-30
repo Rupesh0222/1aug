@@ -1,0 +1,308 @@
+:root {
+  --bg-pink: #fdeef4;
+  --bg-pink-soft: #ffe4ef;
+  --deep-wine: #9a4c62;
+  --border-rose: #e9c3d0;
+  --envelope-red: #c81d3c;
+  --paper: #f6ecd9;
+  --paper-shadow: rgba(90, 55, 20, 0.28);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--bg-pink-soft) 0%, var(--bg-pink) 70%);
+  font-family: 'Quicksand', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Falling hearts, sit behind everything ---------- */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.heart-fall-piece {
+  position: absolute;
+  top: -8%;
+  color: var(--envelope-red);
+  opacity: 0.4;
+  will-change: transform;
+  animation-name: heartFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes heartFall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  50% { transform: translateY(50vh) translateX(14px) rotate(180deg); }
+  100% { transform: translateY(112vh) translateX(-10px) rotate(360deg); }
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  position: relative;
+  z-index: 5;
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 90px 24px 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.love-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.love-title {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  color: var(--envelope-red);
+  text-shadow: 0 6px 18px rgba(200, 29, 60, 0.2);
+  line-height: 1.15;
+}
+
+/* ---------- Message wrap ---------- */
+.message-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 46px;
+  position: relative;
+}
+
+/* ---------- Message box: horizontally rectangular, white, curved edges ---------- */
+.message-box {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  min-height: 150px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 20px 44px rgba(154, 76, 98, 0.18);
+  border: 1px solid var(--border-rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 40px;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.message-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  line-height: 1.55;
+  color: var(--deep-wine);
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.message-text.fade {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* ---------- Feel-loved button, capsule shaped ---------- */
+.feel-btn {
+  position: relative;
+  z-index: 6;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--envelope-red), #a3162f);
+  color: #fff;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(200, 29, 60, 0.32);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feel-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 34px rgba(200, 29, 60, 0.4);
+}
+
+.feel-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* ---------- Confetti layer ---------- */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -3%;
+  will-change: transform, opacity;
+  animation-name: confettiFall;
+  animation-timing-function: cubic-bezier(0.35, 0.1, 0.65, 0.9);
+  animation-fill-mode: forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(90vh) translateX(var(--drift, 0px)) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Music toggle ---------- */
+.music-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-rose);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--deep-wine);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(154, 76, 98, 0.18);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.music-toggle.muted {
+  opacity: 0.5;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Next page button (bottom right) ---------- */
+.next-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(160deg, var(--envelope-red), #a3162f);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(200, 29, 60, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.next-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ---------- Custom heart cursor + sparkle trail (mouse devices only) ---------- */
+.custom-cursor {
+  display: none;
+}
+
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: fixed;
+  color: var(--border-rose);
+  font-size: 12px;
+  will-change: transform, opacity;
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(45deg) translateY(10px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    font-size: 20px;
+    line-height: 1;
+    color: red;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(154, 76, 98, 0.35));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle,
+  .heart-fall-piece,
+  .confetti-piece {
+    animation: none !important;
+    display: none;
+  }
+  .message-text {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .message-box {
+    padding: 28px 26px;
+    min-height: 130px;
+  }
+
+  .feel-btn {
+    padding: 14px 32px;
+    font-size: 0.98rem;
+  }
+}

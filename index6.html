@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why I Love You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style6.css">
+</head>
+<body>
+
+  <!-- Ambient falling hearts, behind everything -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- Custom heart cursor + sparkle trail (desktop only) -->
+  <div class="custom-cursor" id="customCursor">❤</div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+
+  <!-- Confetti layer, sits above the message box -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="love-header">
+      <h1 class="love-title">That's Why I Love You</h1>
+    </header>
+
+    <section class="message-wrap">
+      <div class="message-box" id="messageBox">
+        <p class="message-text" id="messageText">I love you because you understand me even when I don&rsquo;t explain properly</p>
+      </div>
+
+      <button class="feel-btn" id="feelBtn">Click to Feel Loved</button>
+    </section>
+  </main>
+
+  <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="toggle music">♪</button>
+  <button class="next-btn" id="nextBtn" aria-label="next page">→</button>
+
+  <script src="script6.js"></script>
+</body>
+</html>
