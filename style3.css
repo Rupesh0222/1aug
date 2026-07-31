@@ -221,9 +221,8 @@ body {
 }
 
 .next-btn-inline {
-  position: absolute;
-  right: 22px;
-  bottom: 20px;
+  display: flex;
+  margin: 24px auto 0;   /* centers it, adds spacing above */
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -232,7 +231,6 @@ body {
   color: var(--envelope-red-deep);
   font-size: 1.3rem;
   cursor: pointer;
-  display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 8px 18px rgba(120, 80, 30, 0.25);
